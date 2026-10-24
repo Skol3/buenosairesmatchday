@@ -313,7 +313,7 @@ button { font: inherit; }
    MOBILE RESPONSIVE
 ========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 760px) {
   .emanuel-section,
   .partner-section {
     grid-template-columns: 1fr;
@@ -341,4 +341,144 @@ button { font: inherit; }
   .partner-logo-link {
     min-height: 200px;
   }
+}
+
+/* =========================================
+   MOBILE FIX — EMANUEL & PARTNER
+========================================= */
+
+/* Prevent the sections from extending beyond the screen */
+.emanuel-section,
+.partner-section {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.emanuel-section > *,
+.partner-section > * {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Emanuel's photo */
+.emanuel-image {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.emanuel-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* Argentina Sport Stars logo container */
+.partner-logo-link {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.partner-logo {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+/* Mobile layout */
+@media (max-width: 760px) {
+    .emanuel-section,
+    .partner-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+        padding: 50px 20px;
+    }
+
+    .emanuel-image,
+    .partner-logo-link {
+        justify-self: center;
+    }
+
+    .emanuel-copy,
+    .partner-copy {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Small phones */
+@media (max-width: 390px) {
+    .emanuel-section,
+    .partner-section {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+}
+
+/* =========================================
+   WHATSAPP — KEEP BUTTON VISIBLE
+========================================= */
+
+.floating-whatsapp {
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    z-index: 99999 !important;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    min-height: 58px;
+
+    border: none;
+    border-radius: 50%;
+    background: #25d366;
+    color: #ffffff;
+
+    font-size: 28px;
+    line-height: 1;
+    text-decoration: none;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto;
+}
+
+.floating-whatsapp:hover {
+    background: #1ebe5d;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 390px) {
+    .floating-whatsapp {
+        right: 14px !important;
+        bottom: 14px !important;
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        min-height: 52px;
+    }
 }
