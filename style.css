@@ -2217,3 +2217,37 @@ button { font: inherit; }
         font-size: 22px;
     }
 }
+
+/* =========================================
+   MOBILE — TOUR IMAGES FIT
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .city-tours-poster,
+    .fiorito-tour-image {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .city-tours-poster img,
+    .fiorito-tour-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        max-height: none;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .city-tours-left,
+    .fiorito-tour-feature {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
